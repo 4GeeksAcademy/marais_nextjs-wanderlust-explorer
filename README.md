@@ -1,4 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wanderlust Explorer
+
+Wanderlust Explorer is a responsive travel-experience discovery app built with Next.js App Router, React and TypeScript. Browse curated experiences, combine search/category/destination filters, open an experience detail page, save favorites, and view a traveler profile.
+
+## Routes
+
+- `/` — landing page with featured experiences.
+- `/experiences` — searchable, filterable experience catalog. Search is case-insensitive and treats input literally; category and destination filters can be combined and are reflected in the URL query string.
+- `/experiences/[id]` — detail page for an experience; unknown IDs return 404.
+- `/favorites` — saved experiences.
+- `/profile` — traveler profile.
+
+## Data and state
+
+The `Experience` interface and sample catalog are in `src/data/experiences.ts`. Search and filters are coordinated by the `useExperienceFilters` custom hook and URL search parameters. Favorites use React context/state in `AppShell`; no Redux or Zustand is used.
+
+## Development and validation
+
+Requires Node.js and npm. Install dependencies with `npm install`, then run `npm run dev`. Available checks are `npm run lint`, `npx tsc --noEmit`, and `npm run build`.
+
+## Design references
+
+- [GetYourGuide — Barcelona](https://www.getyourguide.com/barcelona-l45/) — cards with title, rating and price for comparison.
+- [Atlas Obscura — Barcelona](https://www.atlasobscura.com/things-to-do/barcelona-spain/) — distinctive experiences presented with location and a short description.
 
 ## Getting Started
 

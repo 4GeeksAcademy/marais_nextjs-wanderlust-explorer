@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   description: "Find the kind of places that stay with you.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"

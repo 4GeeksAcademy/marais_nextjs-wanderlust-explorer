@@ -23,15 +23,19 @@ export function useExperienceFilters(items: Experience[]) {
     router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
   }, [params, pathname, router]);
 
+  const clear = useCallback(() => {
+    router.replace(pathname, { scroll: false });
+  }, [pathname, router]);
+
   const filtered = useMemo(() => {
     let expression: RegExp | null = null;
     try { if (search) expression = new RegExp(escapeRegex(search), 'i'); } catch { expression = null; }
     return items.filter((item) =>
       (!expression || expression.test(item.title)) &&
-      (!category || item.category === category) &&
+      (!category || item.category.toLowerCase() === category.toLowerCase()) &&
       (!destination || item.destination.toLowerCase().includes(destination.toLowerCase()))
     );
   }, [items, search, category, destination]);
 
-  return { filtered, search, category, destination, setSearch: (v: string) => update('search', v), setCategory: (v: string) => update('category', v), setDestination: (v: string) => update('destination', v) };
+  return { filtered, search, category, destination, clear, setSearch: (v: string) => update('search', v), setCategory: (v: string) => update('category', v), setDestination: (v: string) => update('destination', v) };
 }
