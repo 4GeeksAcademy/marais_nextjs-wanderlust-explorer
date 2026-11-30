@@ -1,0 +1,2 @@
+'use client';
+export default function SearchBar({ value, onChange }: { value: string; onChange: (value: string) => void }) { return <label className="search-box"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search an experience..." value={value} onChange={e => onChange(e.target.value)} aria-label="Search experiences by title" />{value && <button type="button" onClick={() => onChange('')} aria-label="Clear search">×</button>}</label>; }

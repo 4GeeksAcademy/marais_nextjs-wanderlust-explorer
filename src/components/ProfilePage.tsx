@@ -1,0 +1,4 @@
+'use client';
+import Link from 'next/link';
+import { useFavorites } from './AppShell';
+export default function ProfilePage() { const { ids } = useFavorites(); return <main className="page-wrap profile-wrap"><span className="eyebrow">YOUR TRAVEL JOURNAL</span><section className="profile-card"><div className="profile-avatar">M</div><div><span className="eyebrow">CURIOUS SINCE 2024</span><h1>Meet <em>Marina.</em></h1><p>Collector of little moments, winding streets and meals that last for hours.</p><div className="profile-stats"><div><strong>{ids.length}</strong><span>Saved experiences</span></div><div><strong>12</strong><span>Places explored</span></div><div><strong>8</strong><span>Travel stories</span></div></div><Link className="text-button" href="/favorites">View saved experiences ↗</Link></div></section><div className="profile-note">“The best journeys answer questions you didn’t know you had.”</div></main>; }

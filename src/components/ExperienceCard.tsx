@@ -1,0 +1,5 @@
+import Link from 'next/link';
+import type { Experience } from '@/data/experiences';
+export default function ExperienceCard({ experience, favorite, onToggle }: { experience: Experience; favorite: boolean; onToggle: (id: string) => void }) {
+  return <article className="experience-card"><div className="card-image" style={{ backgroundImage: `url("${experience.imageUrl}")` }}><span className="category-tag">{experience.category}</span><button className={`heart-button ${favorite ? 'is-favorite' : ''}`} aria-label={favorite ? 'Remove from favorites' : 'Add to favorites'} aria-pressed={favorite} onClick={() => onToggle(experience.id)}>{favorite ? '♥' : '♡'}</button></div><Link className="card-copy" href={`/experiences/${experience.id}`}><span className="card-destination">⌖ {experience.destination}</span><h3>{experience.title}</h3><p>{experience.description}</p><div className="card-meta"><span className="rating">★ {experience.rating.toFixed(1)}</span><span>From <strong>${experience.price.toFixed(2)}</strong> <small>/ person</small></span></div></Link></article>;
+}
