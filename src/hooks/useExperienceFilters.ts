@@ -4,10 +4,6 @@ import { useCallback, useMemo } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import type { Experience } from '@/data/experiences';
 
-function escapeRegex(value: string) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
 export function useExperienceFilters(items: Experience[]) {
   const params = useSearchParams();
   const pathname = usePathname();
@@ -29,8 +25,14 @@ export function useExperienceFilters(items: Experience[]) {
 
   const filtered = useMemo(() => {
     let expression: RegExp | null = null;
-    try { if (search) expression = new RegExp(escapeRegex(search), 'i'); } catch { expression = null; }
+    let invalidExpression = false;
+    try {
+      if (search) expression = new RegExp(search, 'i');
+    } catch {
+      invalidExpression = true;
+    }
     return items.filter((item) =>
+      !invalidExpression &&
       (!expression || expression.test(item.title)) &&
       (!category || item.category.toLowerCase() === category.toLowerCase()) &&
       (!destination || item.destination.toLowerCase().includes(destination.toLowerCase()))
